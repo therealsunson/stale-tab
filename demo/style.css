@@ -1,0 +1,245 @@
+:root {
+  color-scheme: light dark;
+  /* The colour of the version that is running. */
+  --hue: 245;
+  --ground: light-dark(#eceef0, #14171a);
+  --panel: light-dark(#fff, #1d2126);
+  --ink: light-dark(#1b2025, #e7eaed);
+  --soft: light-dark(#59636d, #a2acb6);
+  --line: light-dark(#cdd3d8, #363d45);
+  --edge: light-dark(#87919b, #75808b);
+  --tint: light-dark(oklch(0.5 0.13 var(--hue)), oklch(0.79 0.11 var(--hue)));
+  --wash: light-dark(oklch(0.95 0.03 var(--hue)), oklch(0.29 0.045 var(--hue)));
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font:
+    16px/1.5 system-ui,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+}
+main {
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 40px 20px 120px;
+  display: grid;
+  grid-template: 'head head' auto 'steps window' auto 'more window' 1fr / minmax(0, 5fr) minmax(0, 7fr);
+  gap: 28px 44px;
+}
+header {
+  grid-area: head;
+}
+.steps {
+  grid-area: steps;
+}
+.more {
+  grid-area: more;
+}
+.window {
+  grid-area: window;
+  align-self: start;
+}
+h1 {
+  margin: 0 0 8px;
+  font-size: 30px;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+h2 {
+  margin: 0 0 12px;
+  font-size: 17px;
+}
+p {
+  margin: 0;
+  max-width: 64ch;
+}
+header p,
+dd,
+.more > p {
+  color: var(--soft);
+}
+
+.steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+  display: grid;
+  gap: 16px;
+}
+.steps li {
+  counter-increment: step;
+  position: relative;
+  padding-left: 40px;
+  min-height: 28px;
+}
+.steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: -1px;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--edge);
+  border-radius: 50%;
+  font-size: 14px;
+  font-weight: 600;
+}
+dl {
+  margin: 0 0 16px;
+  display: grid;
+  gap: 16px;
+}
+dd {
+  margin: 5px 0 0;
+  font-size: 15px;
+}
+.more > p {
+  font-size: 15px;
+}
+
+button {
+  font: inherit;
+  padding: 6px 14px;
+  border: 1px solid var(--edge);
+  border-radius: 7px;
+  background: var(--panel);
+  color: var(--ink);
+  cursor: pointer;
+  text-align: left;
+}
+button.main {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--ground);
+  font-weight: 600;
+}
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--tint);
+  outline-offset: 1px;
+}
+
+/* The website, in a browser window with one tab. The tab goes grey once a newer version is out. */
+.window {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+  overflow: hidden;
+}
+.tabs {
+  background: light-dark(#dde1e4, #101316);
+  padding: 9px 12px 0;
+}
+.tab {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 8px 16px 9px;
+  border-radius: 9px 9px 0 0;
+  background: var(--panel);
+  border-top: 3px solid var(--tint);
+  font-size: 15px;
+}
+.tab span {
+  color: var(--tint);
+  font-size: 13px;
+  font-weight: 600;
+}
+.stale .tab {
+  border-top-color: var(--edge);
+}
+.stale .tab span {
+  color: var(--soft);
+}
+form {
+  min-height: 330px;
+  padding: 22px 22px 16px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 18px;
+  align-content: start;
+}
+label {
+  display: grid;
+  gap: 4px;
+  align-content: start;
+  font-size: 14px;
+  font-weight: 600;
+}
+.wide,
+.tick {
+  grid-column: 1 / -1;
+}
+.tick {
+  grid-auto-flow: column;
+  justify-content: start;
+  align-items: center;
+  gap: 8px;
+}
+input:not([type='checkbox'], [type='file']),
+select,
+textarea {
+  width: 100%;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 400;
+  padding: 7px 10px;
+  border: 1px solid var(--edge);
+  border-radius: 6px;
+  background: light-dark(#fff, #14171a);
+  color: inherit;
+}
+input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--tint);
+}
+input[type='file'] {
+  width: 100%;
+  font: inherit;
+  font-weight: 400;
+}
+textarea {
+  resize: vertical;
+}
+#said {
+  max-width: none;
+  min-height: 48px;
+  padding: 11px 22px 12px;
+  background: var(--wash);
+  border-top: 1px solid var(--line);
+  font-size: 15px;
+}
+
+@media (max-width: 800px) {
+  main {
+    grid-template: 'head' 'steps' 'window' 'more' / minmax(0, 1fr);
+    padding-top: 26px;
+  }
+  h1 {
+    font-size: 25px;
+  }
+}
+@media (max-width: 460px) {
+  form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (pointer: coarse) {
+  button {
+    min-height: 44px;
+  }
+}

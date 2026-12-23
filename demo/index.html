@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>stale-tab: try it</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>A tab that updates without losing your typing</h1>
+        <p>
+          Pretend you work at a customer desk. You are halfway through a note about Dana when the website gets a new
+          version.
+        </p>
+      </header>
+
+      <ol class="steps">
+        <li>Type something into <b>Notes</b>.</li>
+        <li><button id="release" type="button" class="main"></button></li>
+        <li>
+          Press <b>Reload</b> in the notice that appears. Or look at another browser tab for five seconds: then it does
+          it by itself.
+        </li>
+      </ol>
+
+      <section class="window" aria-label="The website">
+        <div class="tabs">
+          <p class="tab">Dana Ash <span id="version"></span></p>
+        </div>
+        <form data-stale-tab-record="customer 5" autocomplete="off"></form>
+        <p id="said" role="status"></p>
+      </section>
+
+      <section class="more">
+        <h2>Then try</h2>
+        <dl>
+          <div>
+            <dt><button id="colleague" type="button">Let a colleague change Dana’s phone number</button></dt>
+            <dd>
+              Type a number of your own as well. After the update theirs stays, and yours is listed so you can copy it.
+            </dd>
+          </div>
+          <div>
+            <dt><button id="plain" type="button">Reload without stale-tab</button></dt>
+            <dd>What an ordinary reload does to the form.</dd>
+          </div>
+          <div>
+            <dt><button id="over" type="button">Start over</button></dt>
+            <dd>Back to version 1.</dd>
+          </div>
+        </dl>
+        <p>Choose a photo first, and Reload asks before it clears it: a page can’t put a file back.</p>
+      </section>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

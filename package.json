@@ -1,0 +1,82 @@
+{
+  "name": "stale-tab",
+  "version": "0.1.0",
+  "description": "Move open tabs onto your new release without losing what people were typing. For any website, with a Vite plugin and a React hook.",
+  "keywords": [
+    "update",
+    "new version",
+    "version check",
+    "deploy",
+    "reload",
+    "refresh",
+    "stale tab",
+    "unsaved changes",
+    "form",
+    "restore",
+    "react",
+    "vite"
+  ],
+  "author": "Rangsiman Chantasorn (https://github.com/therealsunson)",
+  "license": "MIT",
+  "homepage": "https://therealsunson.github.io/stale-tab/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/therealsunson/stale-tab.git"
+  },
+  "bugs": "https://github.com/therealsunson/stale-tab/issues",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./react": {
+      "types": "./dist/react.d.ts",
+      "default": "./dist/react.js"
+    },
+    "./vite": {
+      "types": "./dist/vite.d.ts",
+      "default": "./dist/vite.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test:unit": "node --test test/unit/*.test.ts",
+    "test:browser": "playwright test",
+    "test": "npm run build && npm run test:unit && npm run test:browser",
+    "test:tabs": "npm run build && node test/real-tabs.mjs",
+    "demo": "node demo/build.mjs",
+    "prepack": "npm run build"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "vite": ">=5"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "vite": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.63.0",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "prettier": "^3.10.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5"
+  }
+}
